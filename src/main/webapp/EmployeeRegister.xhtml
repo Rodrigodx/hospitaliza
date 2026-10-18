@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Cadastro de funcionário</title>
+</h:head>
+<h:body>
+    <h:form id="formAtendimento">
+        <p:panel header="Cadastro de funcionário" style="margin: 20px;">
+                        
+            <h:panelGrid cellpadding="7">
+                
+                <p:outputLabel for="name" value="name" />
+                <p:inputText id="name" value="#{employeeController.employee.name}" 
+                             required="true" label="Nome">
+                </p:inputText>
+                <p:message for="name" display="icon" />
+
+				<p:outputLabel for="cpf" value="cpf" />
+                <p:inputText id="cpf" value="#{employeeController.employee.cpf}" 
+                             required="true" label="CPF">
+                </p:inputText>
+                <p:message for="cpf" display="icon" />
+                
+                <p:outputLabel for="position" value="position" />
+                <p:selectOneMenu id="position" value="#{employeeController.employee.role}" required="true" label="Cargo" >
+                    <f:selectItem itemLabel="Selecione um cargo..." itemValue="#{null}" noSelectionOption="true"/>
+                    <f:selectItems value="#{employeeController.roles}" var="roleItem" 
+                   itemLabel="#{roleItem.name()}" 
+                   itemValue="#{roleItem}"/>
+                <p:message for="position" display="icon" />
+                </p:selectOneMenu>
+
+
+                <p:outputLabel for="code" value="Código de Registro" />
+                <p:inputTextarea id="code" value="#{employeeController.employee.registryCode}" 
+                                 required="true" label="Código de Registro" />
+                <p:message for="code" display="icon" />
+                
+            </h:panelGrid>
+
+'            <p:commandButton value="Salvar" update="formAtendimento" 
+                             action="#{employeeController.save()}" 
+                             icon="pi pi-check" style="margin-top: 15px;"/>
+        </p:panel>
+    </h:form>
+</h:body>
+</html>
