@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Novo Atendimento - Hospitaliza</title>
+</h:head>
+<h:body>
+    <h:form id="form">
+
+        <p:messages id="msgsForm" closable="true" />
+
+        <p:panel header="Abertura de Ficha de Atendimento" style="margin: 20px;">
+            <p:fieldset legend="1. Identificação do Paciente" style="margin-bottom: 20px;">
+                <p:panelGrid columns="4" cellpadding="7">
+                    <p:outputLabel for="busca" value="Buscar Paciente (CPF):" />
+                    <p:inputText id="busca" placeholder="Digite para buscar..." size="30"
+                                 value="#{attendanceController.searchCPF}" />
+
+                    <p:commandButton icon="pi pi-search" value="Buscar"
+                                     action="#{attendanceController.searchPatient()}"
+                                     update="selectedPatient msgsForm"
+                                     process="@this busca" />
+
+                    <p:commandButton value="Novo Paciente / Emergência"
+                                     icon="pi pi-user-plus"
+                                     styleClass="ui-button-success"
+                                     onclick="PF('modalPatient').show(); return false;" />
+                </p:panelGrid>
+
+                <p:panelGrid columns="2" cellpadding="7" style="margin-top: 10px;">
+                    <p:outputLabel for="selectedPatient" value="Paciente Selecionado:" />
+                    <p:inputText id="selectedPatient" readonly="true" size="50"
+                                 placeholder="Nenhum paciente selecionado..."
+                                 value="#{attendanceController.attendance.patient.name}" />
+                </p:panelGrid>
+            </p:fieldset>
+
+            <p:fieldset legend="2. Dados do Atendimento" style="margin-bottom: 20px;">
+                <p:panelGrid columns="2" cellpadding="7">
+                    <p:outputLabel for="attendanceType" value="Classificação:" />
+                    <p:selectOneMenu id="attendanceType" required="true"
+                                     requiredMessage="Selecione a classificação do atendimento."
+                                     value="#{attendanceController.attendance.type}">
+                        <f:selectItem itemLabel="Selecione..." itemValue="#{null}" noSelectionOption="true" />
+                        <f:selectItems value="#{attendanceController.attendanceType}" var="type"
+                                       itemLabel="#{type.name()}"
+                                       itemValue="#{type}" />
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="queixa" value="Queixa Principal:" />
+                    <p:inputTextarea id="queixa" rows="4" cols="50"
+                                     placeholder="Descreva brevemente o motivo da visita..."
+                                     value="#{attendanceController.attendance.chiefComplaint}" />
+                </p:panelGrid>
+            </p:fieldset>
+
+            <p:commandButton value="Abrir Atendimento"
+                             icon="pi pi-check"
+                             size="large"
+                             action="#{attendanceController.registerAttendance()}"
+                             update="@form" />
+        </p:panel>
+    </h:form>
+
+    <p:dialog id="dialogPatient" widgetVar="modalPatient" modal="true"
+              header="Cadastrar Novo Paciente" resizable="false"
+              width="550" showEffect="fade" hideEffect="fade">
+
+        <h:form id="frmModalPatient">
+            <p:messages id="msgsModal" closable="true" />
+
+            <p:panelGrid columns="2" cellpadding="7" style="width: 100%;">
+
+                <p:outputLabel for="name" value="Nome completo:" />
+                <p:inputText id="name" size="40" value="#{patientController.patient.name}" />
+
+                <p:outputLabel for="cpf" value="CPF:" />
+                <p:inputText id="cpf" value="#{patientController.patient.cpf}" />
+
+                <p:outputLabel for="gender" value="Gênero:" />
+                <p:selectOneMenu id="gender" value="#{patientController.patient.gender}">
+                    <f:selectItem itemLabel="Selecione..." itemValue="#{null}" noSelectionOption="true" />
+                    <f:selectItems value="#{patientController.gender}" var="gender"
+                                   itemLabel="#{gender.name()}"
+                                   itemValue="#{gender}" />
+                </p:selectOneMenu>
+
+                <p:outputLabel for="birthdate" value="Data de Nascimento:" />
+                <p:datePicker id="birthdate" pattern="dd/MM/yyyy"
+                              value="#{patientController.patient.birthDate}" showIcon="true" />
+
+                <p:outputLabel for="phone" value="Telefone:" />
+                <p:inputText id="phone" value="#{patientController.patient.phone}" size="20" />
+
+                <h:outputText value="" />
+                <p:selectBooleanCheckbox id="emergency"
+                                         itemLabel="Registro de Emergência (Perfil Temporário)"
+                                         value="#{patientController.patient.temporaryProfile}">
+                    <p:ajax listener="#{patientController.onEmergencyChange()}"
+                            process="@this"
+                            update="name msgsModal" />
+                </p:selectBooleanCheckbox>
+
+            </p:panelGrid>
+
+            <div style="text-align: right; margin-top: 15px;">
+                <p:commandButton value="Cancelar" icon="pi pi-times"
+                                 onclick="PF('modalPatient').hide(); return false;"
+                                 styleClass="ui-button-secondary ui-button-flat"
+                                 style="margin-right: 10px;" />
+
+                <p:commandButton value="Salvar Paciente" icon="pi pi-save"
+                                 update="@form :form:selectedPatient :form:attendanceType"
+                                 oncomplete="if (!args.validationFailed) PF('modalPatient').hide();"
+                                 action="#{patientController.patientRegister()}" />
+            </div>
+        </h:form>
+    </p:dialog>
+</h:body>
+</html>

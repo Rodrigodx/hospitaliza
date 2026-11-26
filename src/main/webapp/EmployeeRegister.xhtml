@@ -9,7 +9,7 @@
     <title>Cadastro de funcionário</title>
 </h:head>
 <h:body>
-    <h:form id="formAtendimento">
+    <h:form id="form">
         <p:panel header="Cadastro de funcionário" style="margin: 20px;">
                         
             <h:panelGrid cellpadding="7">
@@ -43,7 +43,7 @@
                 
             </h:panelGrid>
 
-'            <p:commandButton value="Salvar" update="formAtendimento" 
+'            <p:commandButton value="Salvar" update="form" 
                              action="#{employeeController.save()}" 
                              icon="pi pi-check" style="margin-top: 15px;"/>
         </p:panel>
