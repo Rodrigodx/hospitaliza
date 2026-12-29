@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <meta charset="UTF-8" />
+    <title><ui:insert name="title">Hospitaliza</ui:insert></title>
+    <ui:insert name="head" />
+</h:head>
+
+<h:body style="margin: 0;">
+    <h:form id="headerForm">
+        <p:menubar>
+            <p:menuitem value="Recepção"
+                        outcome="/pages/reception/Attendance.xhtml"
+                        icon="pi pi-users"
+                        rendered="#{request.isUserInRole('RECEPTION') or request.isUserInRole('NURSE') or request.isUserInRole('ADMIN')}" />
+
+            <!-- Será descomentado conforme avanço do projeto
+            <p:menuitem value="Triagem"
+                        outcome="/pages/triage/Triage.xhtml"
+                        icon="pi pi-heart"
+                        rendered="#{request.isUserInRole('NURSE') or request.isUserInRole('ADMIN')}" />
+
+            <p:menuitem value="Consultório"
+                        outcome="/pages/medical/Consultation.xhtml"
+                        icon="pi pi-briefcase"
+                        rendered="#{request.isUserInRole('DOCTOR') or request.isUserInRole('ADMIN')}" />
+
+            <p:menuitem value="Painel de Fila"
+                        outcome="/pages/shared/QueuePanel.xhtml"
+                        icon="pi pi-desktop"
+                        rendered="#{request.isUserInRole('RECEPTION') or request.isUserInRole('NURSE') or request.isUserInRole('DOCTOR') or request.isUserInRole('ADMIN')}" />
+
+            <p:menuitem value="Administração"
+                        outcome="/pages/admin/Employees.xhtml"
+                        icon="pi pi-cog"
+                        rendered="#{request.isUserInRole('ADMIN')}" />
+            -->
+
+            <f:facet name="options">
+                <h:outputText value="#{request.userPrincipal.name}"
+                              rendered="#{not empty request.userPrincipal}"
+                              style="margin-right: 12px; vertical-align: middle; font-weight: 500;" />
+
+                <p:commandButton value="Sair"
+                                 icon="pi pi-sign-out"
+                                 action="#{userSessionController.logout()}"
+                                 ajax="false"
+                                 immediate="true"
+                                 styleClass="ui-button-danger ui-button-flat" />
+            </f:facet>
+        </p:menubar>
+    </h:form>
+
+    <main>
+        <ui:insert name="content" />
+    </main>
+</h:body>
+</html>
