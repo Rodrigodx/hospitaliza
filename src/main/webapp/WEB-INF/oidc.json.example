@@ -1,0 +1,9 @@
+{
+  "client-id": "hospitaliza-web",
+  "provider-url": "${env.KEYCLOAK_URL:http://localhost:8180}/realms/hospitaliza",
+  "credentials": {
+    "secret": "${env.KEYCLOAK_SECRET:SEU_CLIENT_SECRET_AQUI}"
+  },
+  "principal-attribute": "preferred_username",
+  "ssl-required": "external"
+}
