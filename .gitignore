@@ -1,19 +1,57 @@
 # ===== Maven / Build =====
-target/ pom.xml.tag pom.xml.releaseBackup pom.xml.versionsBackup pom.xml.next release.properties 
-dependency-reduced-pom.xml buildNumber.properties .mvn/timing.properties
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
 # ===== Binários e pacotes =====
-*.class *.war *.ear *.jar
+*.class
+*.war
+*.ear
+*.jar
 !.mvn/wrapper/maven-wrapper.jar
+
 # ===== Eclipse (WTP / Maven m2e) =====
-.classpath .project .settings/ .metadata/ bin/ tmp/ *.tmp *.bak *.swp *~.nib local.properties .loadpath 
-.recommenders/ .factorypath
-# ===== Outras IDEs (caso abra o projeto em outro editor) =====
-.idea/ *.iml .vscode/
+.classpath
+.project
+.settings/
+.metadata/
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.loadpath
+.recommenders/
+.factorypath
+
+# ===== Outras IDEs =====
+.idea/
+*.iml
+.vscode/
+
 # ===== Segredos e variáveis locais (Keycloak / Docker) =====
-src/main/webapp/WEB-INF/oidc.json .env .env.*
+src/main/webapp/WEB-INF/oidc.json
+.env
+.env.*
 !.env.example
+
 # ===== Logs e dumps da JVM =====
-*.log hs_err_pid* replay_pid*
-# ===== Sistema Operacional (Linux / Windows / macOS) =====
-*~ .directory .Trash-* .DS_Store Thumbs.db
+*.log
+hs_err_pid*
+replay_pid*
+
+# ===== Sistema Operacional =====
+*~
+.directory
+.Trash-*
+.DS_Store
+Thumbs.db
 Desktop.ini
