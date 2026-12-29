@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <meta charset="UTF-8" />
+    <title>Acesso Negado - Hospitaliza</title>
+</h:head>
+
+<h:body style="margin: 0; background-color: #f4f6f8; font-family: sans-serif;">
+    <div style="max-width: 520px; margin: 100px auto; padding: 0 16px;">
+        <p:panel header="Acesso Negado (403)" style="text-align: center;">
+            <i class="pi pi-lock" style="font-size: 3rem; color: #d32f2f; margin: 10px 0 16px 0; display: block;"></i>
+
+            <p style="margin: 0 0 8px 0; font-size: 1.05rem; font-weight: 600;">
+                Você não tem permissão para acessar esta página.
+            </p>
+            <p style="margin: 0 0 24px 0; color: #555;">
+                Seu perfil atual não possui autorização para visualizar este recurso.
+                Caso precise de acesso, procure a administração do sistema.
+            </p>
+
+            <h:form id="accessDeniedForm">
+                <p:commandButton value="Voltar"
+                                 icon="pi pi-arrow-left"
+                                 type="button"
+                                 onclick="history.back();"
+                                 styleClass="ui-button-secondary ui-button-flat"
+                                 style="margin-right: 10px;" />
+
+                <p:commandButton value="Sair / Trocar conta"
+                                 icon="pi pi-sign-out"
+                                 action="#{userSessionController.logout()}"
+                                 ajax="false"
+                                 immediate="true"
+                                 rendered="#{not empty request.userPrincipal}"
+                                 styleClass="ui-button-danger" />
+            </h:form>
+        </p:panel>
+    </div>
+</h:body>
+</html>
