@@ -40,6 +40,10 @@ public class Attendance {
     @ManyToOne
     @JoinColumn(name = "triage_nurse_id")
     private Employee triageNurse;
+    
+    @ManyToOne
+    @JoinColumn(name = "receptionist_id")
+    private Employee receptionist;
 
     @Column(length = 1000, name = "medical_notes")
     private String medicalNotes;
@@ -72,7 +76,7 @@ public class Attendance {
 	}
 
 	public void setEntryTime(LocalDateTime entryTime) {
-		this.entryTime = LocalDateTime.now();
+		this.entryTime = entryTime;
 	}
 
 	public String getChiefComplaint() {
@@ -95,8 +99,8 @@ public class Attendance {
 		return doctor;
 	}
 
-	public void setDoctor(Employee doctorName) {
-		this.doctor = doctorName;
+	public void setDoctor(Employee doctor) {
+		this.doctor = doctor;
 	}
 	
 	public Employee getTriageNurse() {
@@ -105,6 +109,14 @@ public class Attendance {
 
 	public void setTriageNurse(Employee triageNurse) {
 		this.triageNurse = triageNurse;
+	}
+	
+	public Employee getReceptionist() {
+	    return receptionist;
+	}
+
+	public void setReceptionist(Employee receptionist) {
+	    this.receptionist = receptionist;
 	}
 
 	public String getMedicalNotes() {

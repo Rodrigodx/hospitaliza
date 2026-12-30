@@ -2,17 +2,13 @@ package controllers;
 
 import java.io.Serializable;
 
-import org.omg.IOP.ExceptionDetailMessage;
-
 import enums.AttendanceTypeEnum;
-import enums.EmployeeRole;
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import jakarta.jms.Message;
 import jakarta.ws.rs.NotFoundException;
 import models.Attendance;
 import models.Patient;
@@ -39,6 +35,9 @@ public class AttendanceController implements Serializable{
 	@Inject
 	private PatientService patientService;
 	
+	@Inject
+	private CurrentEmployeeBean currentEmployeeBean;
+	
 	@PostConstruct
 	public void init() {
 		this.attendance = new Attendance();
@@ -55,8 +54,19 @@ public class AttendanceController implements Serializable{
 	
 	public void registerAttendance() {
 	    FacesContext context = FacesContext.getCurrentInstance();
+	    
+	    Long employeeId = currentEmployeeBean.getCurrentEmployeeId();
+	    if(employeeId == null) {
+	    	if(!context.getResponseComplete()) {
+	    		context.addMessage(null, 
+	    				new FacesMessage(FacesMessage.SEVERITY_ERROR, "Sessão inválida",
+	    	                    "Não foi possível identificar o colaborador logado."));
+	    	}
+	    	return;
+	    }
+	    
 	    try {
-	        service.registerAttendance(attendance);
+	        service.registerAttendance(attendance, employeeId);
 	        context.addMessage(null,
 	            new FacesMessage(FacesMessage.SEVERITY_INFO, "Sucesso", "Atendimento aberto com sucesso!"));
 	        this.attendance = new Attendance();

@@ -12,6 +12,7 @@
 </h:head>
 
 <h:body style="margin: 0;">
+    <f:event type="preRenderView" listener="#{currentEmployeeBean.ensureSynced}" />
     <h:form id="headerForm">
         <p:menubar>
             <p:menuitem value="Recepção"
@@ -42,7 +43,7 @@
             -->
 
             <f:facet name="options">
-                <h:outputText value="#{request.userPrincipal.name}"
+                <h:outputText value="#{currentEmployeeBeen.currentEmployee.name}"
                               rendered="#{not empty request.userPrincipal}"
                               style="margin-right: 12px; vertical-align: middle; font-weight: 500;" />
 
